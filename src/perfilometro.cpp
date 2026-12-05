@@ -23,7 +23,8 @@ namespace calidad
 
     std::unique_ptr<Dispositivo> perfilometro::clonar(const std::string &nuevoId) const
     {
-        auto copia = std::make_unique<perfilometro>(*this); 
+        auto copia = std::make_unique<perfilometro>(*this);
+        copia->asignarId(nuevoId);
         return copia;
     }
 
