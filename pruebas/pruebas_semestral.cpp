@@ -40,7 +40,7 @@ int main() {
     // prueba de extensibilidad 
     auto pf1 = catalogo.crear("perfilometro", "P-01");
     dynamic_cast<Calibrable*>(pf1.get())->calibrar();
-    auto pf2 = catalogo.crear("perfilometro", "P-02");  /
+    auto pf2 = catalogo.crear("perfilometro", "P-02");
     verifica(pf1->inspeccionar(p11) == true, "Perfilometro calibrado ACEPTA P-11 (50.3 mm)");
     verifica(pf2->inspeccionar(p11) == false, "Perfilometro nuevo del catalogo RECHAZA P-11 (50.3 + 0.25)");
 

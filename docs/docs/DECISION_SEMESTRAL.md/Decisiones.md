@@ -6,7 +6,6 @@ Este fragmento muestra el catálogo de prototipos, los dispositivos calibrables 
 
 ![Diagrama de clases de prototipos y delegación](./diseno_prototipo.png)
 
-### Fuente Mermaid editable
 
 ```mermaid
 classDiagram
