@@ -151,4 +151,4 @@ g++ -Wall -Wextra -std=c++17 -Iinclude pruebas\pruebas_semestral.cpp $sources -o
 if ($LASTEXITCODE -eq 0) { .\pruebas.exe }
 ```
 
-Decisiones de diseño: [docs/docs/DECISION_SEMESTRAL.md/Decisiones.md](docs/docs/DECISION_SEMESTRAL.md/Decisiones.md). Fragmento del diagrama: [diseno_prototipo.png](docs/docs/DECISION_SEMESTRAL.md/diseno_prototipo.png).
+Decisiones de diseño: [docs/DECISIONES_SEMESTRAL.md](docs/DECISIONES_SEMESTRAL.md). Fragmento del diagrama: [diseno_prototipo.png](diseno_prototipo.png).
