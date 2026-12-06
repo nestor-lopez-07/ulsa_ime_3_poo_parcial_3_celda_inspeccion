@@ -131,3 +131,24 @@ polimorfismo con métodos virtuales puros; herencia múltiple con dynamic_cast c
 **¿Qué cambiaríamos de nuestro proceso de trabajo como equipo?**
 
 definir el contrato de Dispositivo y Calibrable el primer día, antes de repartir clases, y hacer commits más pequeños y frecuentes con git pull antes de empezar.
+
+## 9. Semestral: prototipos y delegación
+
+**Prototipos registrados en el catálogo:** `bascula`, `laser`, `camara`, `sensor`, `durometro` y `perfilometro` (la máquina de nuestra prueba de extensibilidad). La celda se arma con clones (`catalogo.crear(clave, nuevoId)`) y es dueña de ellos (`unique_ptr`).
+
+**Responsabilidad delegada:** la decisión de aceptación. Cada dispositivo mide un valor y se lo pasa a un objeto `Criterio` (`CriterioRango`, `CriterioMaximo`), que responde si se acepta. El criterio se puede cambiar en ejecución con `cambiarCriterio(...)`, y cada clon tiene su propia copia (copia profunda).
+
+**Compilar y ejecutar:**
+```powershell
+g++ -Wall -Wextra -std=c++17 -Iinclude src/*.cpp -o celda.exe
+.\celda.exe
+```
+
+**Pruebas del semestral:**
+```powershell
+$sources = Get-ChildItem src\*.cpp | Where-Object { $_.Name -ne 'main.cpp' } | ForEach-Object { $_.FullName }
+g++ -Wall -Wextra -std=c++17 -Iinclude pruebas\pruebas_semestral.cpp $sources -o pruebas.exe
+if ($LASTEXITCODE -eq 0) { .\pruebas.exe }
+```
+
+Decisiones de diseño: [docs/docs/DECISION_SEMESTRAL.md/Decisiones.md](docs/docs/DECISION_SEMESTRAL.md/Decisiones.md). Fragmento del diagrama: [diseno_prototipo.png](docs/docs/DECISION_SEMESTRAL.md/diseno_prototipo.png).
