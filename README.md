@@ -55,41 +55,42 @@ g++ -Wall -Wextra -std=c++17 experimentos/destructores.cpp -o destructores.exe
 
 ## 4. Cálculo a mano del reporte
 
-Turno de 12 piezas, con los desfases ya corregidos por la calibración. `Bascula` mide `peso + desfase` y el desfase queda en `0.0`; `CalibradorLaser` mide `largo + desfase` y el desfase queda en `0.0`.
+Turno de 12 piezas, con los desfases ya corregidos por la calibración. `Bascula` mide `peso + desfase`, `CalibradorLaser` mide `largo + desfase` y `perfilometro` mide el perfil corregido; sus desfases quedan en `0.0`.
 
-| Pieza | B-01 | L-01 | V-01 | T-01 | D-01 | Resultado |
-| --- | --- | --- | --- | --- | --- | --- |
-| P-01 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
-| P-02 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
-| P-03 | RECHAZA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
-| P-04 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
-| P-05 | ACEPTA | RECHAZA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
-| P-06 | ACEPTA | ACEPTA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
-| P-07 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | RECHAZADA |
-| P-08 | RECHAZA | RECHAZA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
-| P-09 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
-| P-10 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
-| P-11 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | RECHAZADA |
-| P-12 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| Pieza | B-01 | L-01 | V-01 | T-01 | D-01 | Perfilómetro P-01 | Resultado |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P-01 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| P-02 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| P-03 | RECHAZA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
+| P-04 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
+| P-05 | ACEPTA | RECHAZA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
+| P-06 | ACEPTA | ACEPTA | RECHAZA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
+| P-07 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
+| P-08 | RECHAZA | RECHAZA | RECHAZA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
+| P-09 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | RECHAZADA |
+| P-10 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZA | RECHAZADA |
+| P-11 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
+| P-12 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
 
 **Reporte esperado del equipo de 6:**
 
 | Concepto | Cantidad |
 | --- | ---: |
 | Inspeccionadas | 12 |
-| Aceptadas | 4 |
-| Rechazadas | 8 |
+| Aceptadas | 3 |
+| Rechazadas | 9 |
 | Rechazos B-01 | 2 |
 | Rechazos D-01 | 2 |
 | Rechazos L-01 | 2 |
+| Rechazos P-01 (perfilómetro) | 4 |
 | Rechazos T-01 | 2 |
 | Rechazos V-01 | 2 |
 
-El resultado coincide con las reglas del proyecto: P-01, P-02, P-04 y P-12 son aceptadas; las otras ocho piezas tienen al menos un rechazo. P-08 suma rechazos a B-01, L-01 y V-01.
+P-01, P-02 y P-12 son aceptadas; las otras nueve piezas tienen al menos un rechazo. El perfilómetro rechaza P-04, P-05, P-08 y P-10.
 
 **Contraste con el programa:**
 
-La ejecución produjo 12 piezas inspeccionadas, 4 aceptadas y 8 rechazadas, con 2 rechazos por cada dispositivo. El programa terminó con `Reporte correcto`.
+La ejecución produjo 12 piezas inspeccionadas, 3 aceptadas y 9 rechazadas. Hubo 2 rechazos por cada dispositivo, excepto el perfilómetro, que registró 4. El programa terminó con `Reporte correcto`.
 
 ## 5. Diagrama de clases
 
