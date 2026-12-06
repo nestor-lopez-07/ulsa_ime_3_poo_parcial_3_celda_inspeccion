@@ -87,3 +87,13 @@ Pruebas con assert: Aprendí a usar assert de cassert para validar automáticame
 Constructor por defecto duplicado: El compilador marcó error porque definí ReporteTurno() en ReporteTurno.cpp cuando ya estaba declarado como = default; en el .h. Lo corregí borrando la definición duplicada en el .cpp.
 
 Typo en atributo y parámetro sin usar: Corregí un error de escritura en inspeccionadas_ dentro del constructor parametrizado y ajusté registrarPieza(bool aceptada) para utilizar el parámetro booleano y eliminar la advertencia de compilación.
+
+## 5. Actualización Semestral: Prototipos y Delegación
+
+**Impacto del patrón Prototipo en `ReporteTurno`:**
+
+En el proyecto semestral, la lógica interna y los atributos de `ReporteTurno` no requirieron modificaciones, ya que sigue funcionando bajo composición dentro de `CeldaInspeccion`. Sin embargo, su diseño determinó una decisión fundamental para el patrón Prototipo: como el mapa `rechazos_` indexa los fallos usando el `id` del dispositivo (`std::map<std::string, int>`), cada clon creado desde `CatalogoPrototipos` debe recibir un identificador nuevo y único mediante `clonar(nuevoId)` (por ejemplo `"B-01"`, `"P-01"`). Si dos clones compartieran el mismo ID del prototipo maestro, sus rechazos se mezclarían en una misma entrada del mapa y se perdería la trazabilidad individual por máquina.
+
+**Pruebas de integración en el Semestral:**
+
+Al armar `CeldaInspeccion` exclusivamente con clones obtenidos de `CatalogoPrototipos` (incluyendo la máquina de extensibilidad `perfilometro` con ID `"P-01"`), `ReporteTurno` contabilizó exactamente 12 piezas inspeccionadas, 3 aceptadas (`P-01`, `P-02`, `P-12`) y 9 rechazadas (`B-01: 2`, `D-01: 2`, `L-01: 2`, `P-01: 4`, `T-01: 2`, `V-01: 2`), pasando la verificación automática `celda.reporte() == esperado` (`Reporte correcto`) sin advertencias del compilador.

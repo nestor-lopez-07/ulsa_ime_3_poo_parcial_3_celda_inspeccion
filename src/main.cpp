@@ -14,7 +14,8 @@
 
 int main() {
    
-    calidad::CatalogoPrototipos catalogo;
+    calidad::CatalogoPrototipos catal
+    ogo;
     catalogo.registrar("bascula", std::make_unique<calidad::Bascula>("B-00"));
     catalogo.registrar("laser", std::make_unique<calidad::CalibradorLaser>("L-00"));
     catalogo.registrar("camara", std::make_unique<calidad::CamaraVision>("V-00"));
