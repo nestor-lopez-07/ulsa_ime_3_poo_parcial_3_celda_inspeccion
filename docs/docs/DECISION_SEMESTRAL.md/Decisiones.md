@@ -7,50 +7,6 @@ Este fragmento muestra el catálogo de prototipos, los dispositivos calibrables 
 ![Diagrama de clases de prototipos y delegación](./diseno_prototipo.png)
 
 
-```mermaid
-classDiagram
-    class CatalogoPrototipos {
-        -prototipos_ : map~string, unique_ptr~Dispositivo~~
-        +registrar(clave, prototipo) bool
-        +crear(clave, nuevoId) unique_ptr~Dispositivo~
-    }
-    class Dispositivo {
-        <<abstract>>
-        -id_ : string
-        -criterio_ : unique_ptr~Criterio~
-        #Dispositivo(otro : const Dispositivo&)
-        +inspeccionar(pieza) bool*
-        +clonar(nuevoId) unique_ptr~Dispositivo~*
-        +cambiarCriterio(nuevo) bool
-    }
-    class Calibrable {
-        <<interface>>
-        +calibrar() bool*
-    }
-    class Bascula {
-        -desfase_ : double
-        +clonar(nuevoId) unique_ptr~Dispositivo~
-    }
-    class perfilometro {
-        -desfase_ : double
-        +clonar(nuevoId) unique_ptr~Dispositivo~
-    }
-    class Criterio {
-        <<interface>>
-        +acepta(valor) bool*
-        +clonar() unique_ptr~Criterio~*
-    }
-    class CriterioRango
-    class CriterioMaximo
-    CatalogoPrototipos *-- Dispositivo : posee prototipos
-    Dispositivo <|-- Bascula
-    Dispositivo <|-- perfilometro
-    Calibrable <|.. Bascula
-    Calibrable <|.. perfilometro
-    Dispositivo *-- Criterio : delega
-    Criterio <|.. CriterioRango
-    Criterio <|.. CriterioMaximo
-```
 
 ## Prototipos
 

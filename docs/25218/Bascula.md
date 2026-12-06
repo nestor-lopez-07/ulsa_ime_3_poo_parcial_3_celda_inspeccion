@@ -53,3 +53,17 @@ Tuve dudas sobre cuándo debía conservarse el desfase. Se resolvió usando `des
 **Errores que encontraste y cómo los corregiste:**
 
 La firma de `inspeccionar()` fue corregida para incluir `const`, igualando el contrato abstracto de `Dispositivo` y la declaración de la clase derivada. Así puede sobrescribirse correctamente y llamarse de forma segura desde un puntero o referencia a `Dispositivo`.
+
+## Semestral: cómo se clona y qué delega
+
+### Cómo se clona
+`Bascula::clonar(nuevoId)` crea una copia de sí misma con `std::make_unique<Bascula>(*this)`. Esto usa el constructor de copia, que es `protected` en `Dispositivo` y público de forma implícita en `Bascula`. La copia incluye:
+- el `desfase_` que tenga la báscula en ese momento, y
+- una **copia propia** del criterio (copia profunda), porque el constructor de copia de `Dispositivo` hace `criterio_->clonar()`.
+
+Después se le asigna el id nuevo con `asignarId(nuevoId)` y se regresa como `std::unique_ptr<Dispositivo>`. Quien lo recibe (la celda) es su dueño y lo libera solo.
+
+Se declara solo en `Dispositivo`, no en `Calibrable`: la celda y el catálogo trabajan con `Dispositivo*`, y como el clon es una `Bascula` completa, sigue siendo `Calibrable` y el `dynamic_cast<Calibrable*>` de `iniciarTurno()` sigue funcionando.
+
+### Qué delega y por qué
+Delega la **decisión de aceptación** en un objeto `CriterioRango(10.0, 15.0)`. La báscula hace lo que le es propio, medir (`peso + desfase_`), y se lo pasa al criterio con `evaluar(...)`, que responde si se acepta. Así cambiar el rango no obliga a modificar ni a heredar de `Bascula`, y el criterio se puede cambiar en ejecución con `cambiarCriterio(...)`.
